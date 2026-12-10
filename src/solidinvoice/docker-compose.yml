@@ -1,0 +1,136 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official SolidInvoice image
+    # (solidinvoice/solidinvoice
+    # on Docker Hub, the
+    # project's own image),
+    # version-pinned to the
+    # 3.1.4 tag for amd64 and
+    # arm64 (verified from the
+    # Docker Hub and registry
+    # APIs), not latest. The
+    # image is bundled
+    # unmodified. SolidInvoice
+    # is MIT licensed, bundled
+    # dependencies under their
+    # own licences, and the
+    # SolidInvoice name is a
+    # trademark of its owner
+    # (see the .lang, disclosed
+    # in all 26 languages). It
+    # is an invoicing and
+    # client management app in
+    # one container on this one
+    # port, with an embedded
+    # SQLite database chosen in
+    # the installer; no external
+    # database is needed.
+    image: solidinvoice/solidinvoice:3.1.4
+    container_name: __APP_ID__
+    restart: unless-stopped
+    # /etc/solidinvoice is the
+    # TOS app data folder and
+    # the image's own config
+    # volume: the installer
+    # writes the encrypted
+    # config, the generated app
+    # secret and the embedded
+    # SQLite database
+    # (db/solidinvoice.db)
+    # there, so they survive
+    # recreation. Privacy:
+    # anyone who can read the
+    # app data folder can read
+    # the database and config;
+    # protect and back it up.
+    # Deleting the app data
+    # folder deletes them
+    # (disclosed in all 26
+    # languages).
+    volumes:
+      - /Volume1/DockerAppData/__APP_ID__/data:/etc/solidinvoice
+    # Web interface only (8765
+    # inside the container) at
+    # http://<NAS>:18394/. On
+    # first start the installer
+    # runs: choose Embedded
+    # Database (SQLite), create
+    # the admin account with
+    # your own password, and
+    # uncheck the usage
+    # statistics (telemetry)
+    # option if you do not want
+    # it sent. There is no
+    # fixed or packaged
+    # password. Complete the
+    # installer immediately,
+    # because until the admin
+    # account exists anyone who
+    # can reach the page can
+    # run it. The HTTP is
+    # unencrypted, so use it
+    # only on a trusted LAN and
+    # never expose it to the
+    # internet (see the .lang,
+    # disclosed in all 26
+    # languages). Only this one
+    # host port is published.
+    ports:
+      - "18394:8765"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # user: "0:0" is DELIBERATE.
+    # The official image
+    # declares no user and runs
+    # as root by default: its
+    # single binary extracts
+    # the app under
+    # /root/.SolidInvoice and
+    # must write the config and
+    # SQLite database in the
+    # /etc/solidinvoice data
+    # folder, whose ownership
+    # the package cannot
+    # assume. This root reason
+    # is disclosed in the .lang
+    # in all 26 languages and
+    # in the listing Remarks.
+    # Third-party API
+    # disclosure: the installer
+    # offers usage statistics
+    # (telemetry), checked by
+    # default upstream;
+    # uncheck it during setup
+    # if you do not want usage
+    # data sent to the
+    # SolidInvoice project.
+    # Mail sending and payment
+    # gateways contact the
+    # services the admin
+    # configures. This is
+    # disclosed in the .lang in
+    # all 26 languages.
+    user: "0:0"
+    healthcheck:
+      # HTTP probe of the login
+      # page with the image's
+      # own wget (the image has
+      # no curl; verified live:
+      # exit 0 against the
+      # running server, exit 1
+      # against a wrong port).
+      # Proxy variables are
+      # unset so the probe
+      # always goes direct.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:8765/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 18394
+    protocol: http
