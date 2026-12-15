@@ -81,22 +81,15 @@ services:
       - "18394:8765"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
-    # user: "0:0" is DELIBERATE.
-    # The official image
-    # declares no user and runs
-    # as root by default: its
-    # single binary extracts
-    # the app under
-    # /root/.SolidInvoice and
-    # must write the config and
-    # SQLite database in the
-    # /etc/solidinvoice data
-    # folder, whose ownership
-    # the package cannot
-    # assume. This root reason
-    # is disclosed in the .lang
-    # in all 26 languages and
-    # in the listing Remarks.
+      - HOME=/etc/solidinvoice
+    # V1 remediation 2026-12-15 (campaign batch B4): runs as the
+    # unprivileged uid 1000. The official image declares no
+    # user; the config and SQLite database live in
+    # /etc/solidinvoice, the TOS app data folder, which the
+    # installer chowns to this UID. HOME is pointed at that
+    # folder so the single binary extracts under it instead of
+    # /root/.SolidInvoice. (Assumption to confirm at launch
+    # verification: the binary honours $HOME for extraction.)
     # Third-party API
     # disclosure: the installer
     # offers usage statistics
@@ -112,7 +105,7 @@ services:
     # configures. This is
     # disclosed in the .lang in
     # all 26 languages.
-    user: "0:0"
+    user: "1000:1000"
     healthcheck:
       # HTTP probe of the login
       # page with the image's
