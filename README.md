@@ -1,9 +1,10 @@
 # solidinvoice for TOS 7 (TerraMaster App Center package)
 
-A TOS 7 Docker application package for solidinvoice 3.1.4,
+A TOS 7 Docker application package for solidinvoice 3.1.4-1,
 packaged unmodified from the official upstream Docker image.
 Official site: https://github.com/SolidInvoice/SolidInvoice
 Help / documentation: https://solidinvoice.co/docs
+Source repository: https://github.com/fe2131-art/tos-solidinvoice
 Publisher: fe2131-art
 
 ## Package contents
@@ -18,7 +19,7 @@ licence text (`upstream-LICENSE.txt`).
 
 ## Privacy policy
 
-Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data, and no data is shared with third parties except as stated in the third-party API disclosure below. Data is retained until the user deletes it in the application or uninstalls with data deletion; users can access, correct and delete their data through the application and the NAS file manager, which is also the deletion channel. Security measures: keep the NAS and this application updated and use it on a trusted network as described above. Licence: packaged unmodified from the official upstream Docker image under the MIT licence; the full licence text is in the public source repository (upstream-LICENSE.txt) and all trademarks belong to their owners. Third-party API disclosure: usage statistics (telemetry) are checked by default in the installer and are sent to the SolidInvoice project unless the user unchecks them during setup; the database and config stay on this NAS. Mail sending and payment gateways contact the services the admin configures. Root-start exemption: the official image declares no user and runs as root by default: its single binary extracts the app under /root/.SolidInvoice and must write the config and SQLite database in the /etc/solidinvoice data folder, whose ownership the package cannot assume.
+Privacy policy: this package stores all application data only in its TOS data folder on this NAS. The packager collects no personal data. Retention period: data is retained only until the user deletes it in the application or uninstalls with data deletion; nothing is retained by the packager. User rights: users can access, correct and delete all of their data at any time through the application and the NAS file manager. Deletion channel: delete the data in the application, remove the app data folder in the NAS file manager, or uninstall with data deletion. Third-party sharing: no data is shared with third parties except as stated in the third-party API disclosure below, and the data actually sent at runtime is limited to what that disclosure states. Security measures: keep the NAS and this application updated, protect the NAS account with a strong password, and use the application on a trusted network as described above. Privacy policy URL: https://github.com/fe2131-art/tos-solidinvoice#privacy-policy Licence: packaged unmodified from the official upstream Docker image under the MIT licence; the full licence text and attribution are in the public source repository https://github.com/fe2131-art/tos-solidinvoice (upstream-LICENSE.txt) and all trademarks belong to their owners. Third-party API disclosure: usage statistics (telemetry) are checked by default in the installer and, unless unchecked during setup, are sent to SolidWorx Insights (insights.solidworx.co): an install event, then an hourly heartbeat and events when invoices, clients, quotes or payments are created. No personal data is sent; the install is identified only by a random ID. The database and config stay on this NAS. Mail sending and payment gateways contact the services the admin configures.
 
 ## Licence
 
@@ -29,4 +30,4 @@ trademarks belong to their owners.
 
 ## Third-party API disclosure
 
-Third-party API disclosure: usage statistics (telemetry) are checked by default in the installer and are sent to the SolidInvoice project unless the user unchecks them during setup; the database and config stay on this NAS. Mail sending and payment gateways contact the services the admin configures.
+Third-party API disclosure: usage statistics (telemetry) are checked by default in the installer and, unless unchecked during setup, are sent to SolidWorx Insights (insights.solidworx.co): an install event, then an hourly heartbeat and events when invoices, clients, quotes or payments are created. No personal data is sent; the install is identified only by a random ID. The database and config stay on this NAS. Mail sending and payment gateways contact the services the admin configures.
